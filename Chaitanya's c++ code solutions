@@ -1,0 +1,907 @@
+#include <iostream>
+#include <cstdio>
+using namespace std;
+
+int main() {
+    printf("Hello, World!");
+    return 0;
+}
+
+
+
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    // 1. Declare three integer variables
+    int a, b, c;
+    
+    // 2. Read the three numbers from standard input
+    cin >> a >> b >> c;
+    
+    // 3. Calculate the sum
+    int sum = a + b + c;
+    
+    // 4. Print the sum to standard output
+    cout << sum << endl;
+    
+    return 0;
+}
+
+
+
+#include <iostream>
+#include <cstdio> // For scanf and printf
+
+int main() {
+    // 1. Declare variables for each data type
+    int i;
+    long l;
+    char c;
+    float f;
+    double d;
+
+    // 2. Read all the space-separated inputs in one line
+    // Note the space before %c to skip any whitespace before the character
+    scanf("%d %ld %c %f %lf", &i, &l, &c, &f, &d);
+
+    // 3. Print each variable on a new line with the required formatting
+    printf("%d\n", i);       // Print the integer
+    printf("%ld\n", l);      // Print the long
+    printf("%c\n", c);       // Print the character
+    printf("%.3f\n", f);     // Print the float to 3 decimal places
+    printf("%.9lf\n", d);    // Print the double to 9 decimal places
+
+    return 0;
+}
+
+
+
+#include <bits/stdc++.h>
+
+using namespace std;
+
+string ltrim(const string &);
+string rtrim(const string &);
+
+
+
+int main()
+{
+    string n_temp;
+    getline(cin, n_temp);
+
+    int n = stoi(ltrim(rtrim(n_temp)));
+
+    // Write your code here
+    // This is the if-else if-else chain from our previous discussion
+    if (n == 1) {
+        cout << "one";
+    } else if (n == 2) {
+        cout << "two";
+    } else if (n == 3) {
+        cout << "three";
+    } else if (n == 4) {
+        cout << "four";
+    } else if (n == 5) {
+        cout << "five";
+    } else if (n == 6) {
+        cout << "six";
+    } else if (n == 7) {
+        cout << "seven";
+    } else if (n == 8) {
+        cout << "eight";
+    } else if (n == 9) {
+        cout << "nine";
+    } else {
+        // If 'n' is not 1-9, it must be greater than 9
+        cout << "Greater than 9";
+    }
+
+    cout << "\n"; // Add a newline at the end
+
+    return 0;
+}
+
+string ltrim(const string &str) {
+    string s(str);
+
+    s.erase(
+        s.begin(),
+        find_if(s.begin(), s.end(), not1(ptr_fun<int, int>(isspace)))
+    );
+
+    return s;
+}
+
+string rtrim(const string &str) {
+    string s(str);
+
+    s.erase(
+        find_if(s.rbegin(), s.rend(), not1(ptr_fun<int, int>(isspace))).base(),
+        s.end()
+    );
+
+    return s;
+}
+
+
+
+#include <bits/stdc++.h>
+
+using namespace std;
+
+string ltrim(const string &);
+string rtrim(const string &);
+
+
+
+int main()
+{
+    // Note: The boilerplate functions ltrim and rtrim are not strictly necessary 
+    // when using cin >> a, but are kept here for completeness.
+    int a, b;
+    // Read the two integers 'a' and 'b'
+    cin >> a;
+    cin >> b;
+
+    // Loop from a to b (inclusive)
+    for (int i = a; i <= b; i++) {
+        
+        // Case 1: n is between 1 and 9. Use a switch statement for cleaner code.
+        if (i >= 1 && i <= 9) {
+            switch (i) {
+                case 1: cout << "one\n"; break;
+                case 2: cout << "two\n"; break;
+                case 3: cout << "three\n"; break;
+                case 4: cout << "four\n"; break;
+                case 5: cout << "five\n"; break;
+                case 6: cout << "six\n"; break;
+                case 7: cout << "seven\n"; break;
+                case 8: cout << "eight\n"; break;
+                case 9: cout << "nine\n"; break;
+            }
+        }
+        // Case 2: n is greater than 9
+        else {
+            // Check if it's even or odd
+            if (i % 2 == 0) {
+                cout << "even\n";
+            } else {
+                cout << "odd\n";
+            }
+        }
+    }
+
+    return 0;
+}
+
+string ltrim(const string &str) {
+    string s(str);
+
+    s.erase(
+        s.begin(),
+        find_if(s.begin(), s.end(), not1(ptr_fun<int, int>(isspace)))
+    );
+
+    return s;
+}
+
+string rtrim(const string &str) {
+    string s(str);
+
+    s.erase(
+        find_if(s.rbegin(), s.rend(), not1(ptr_fun<int, int>(isspace))).base(),
+        s.end()
+    );
+
+    return s;
+}
+
+
+
+
+#include <iostream>
+#include <algorithm> 
+
+using namespace std;
+
+int max_of_four_v1(int a, int b, int c, int d) {
+    int max_val = a; 
+
+    if (b > max_val) {
+        max_val = b;
+    }
+    if (c > max_val) {
+        max_val = c;
+    }
+    if (d > max_val) {
+        max_val = d;
+    }
+
+    return max_val;
+}
+
+int max_of_four(int a, int b, int c, int d) {
+   
+
+    int max_of_ab = max(a, b);
+    int max_of_cd = max(c, d);
+
+    return max(max_of_ab, max_of_cd);
+}
+
+
+int main()
+{
+    
+    int a, b, c, d;
+    
+    
+    if (!(cin >> a >> b >> c >> d)) {
+    
+        return 0;
+    
+    }
+
+    
+    int ans = max_of_four(a, b, c, d);
+    cout << ans << endl;
+
+    return 0;
+}
+
+
+
+
+#include <iostream>
+#include <vector> 
+#include <cmath>    
+
+using namespace std;
+
+
+
+int main()
+{
+   
+    int N;
+    if (!(cin >> N)) {
+        return 0; 
+    }
+
+    
+    vector<int> arr(N); 
+    
+    for (int i = 0; i < N; i++) {
+       
+        if (!(cin >> arr[i])) {
+            return 0; 
+        }
+    }
+
+   
+    for (int i = N - 1; i >= 0; i--) {
+        cout << arr[i];
+
+        
+        if (i > 0) {
+            cout << " ";
+        }
+    }
+
+    
+    cout << endl;
+
+    return 0;
+}
+
+
+
+
+#include <iostream>
+#include <vector>
+#include <string>
+#include <sstream>
+#include <map>
+#include <stack>
+#include <algorithm>
+
+using namespace std;
+
+// The helper function is removed as the parsing logic is now integrated into main
+// for more precise control over attribute extraction.
+
+int main() {
+    // Optimization for faster I/O
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int N, Q;
+    // Read N (HRML lines) and Q (queries)
+    if (!(cin >> N >> Q)) {
+        return 0; 
+    }
+
+    // Read the rest of the current line after N and Q
+    string dummy;
+    getline(cin, dummy); 
+
+    // Data structures for parsing
+    stack<string> tag_stack;
+    map<string, string> attribute_map;
+
+    // --- Part 1: HRML Parsing ---
+    for (int i = 0; i < N; ++i) {
+        string line;
+        getline(cin, line);
+        
+        // Skip empty lines, although not strictly necessary if logic below is robust
+        if (line.empty()) continue;
+        
+        // Remove leading/trailing angular brackets '<' and '>'
+        // The problem description implies the line starts with '<' and ends with '>'
+        string inner_content = line.substr(1, line.length() - 2); 
+
+        // Closing Tag: format is /tag-name
+        if (inner_content.front() == '/') {
+            if (!tag_stack.empty()) {
+                tag_stack.pop();
+            }
+        } 
+        // Opening Tag: format is tag-name attribute1="value1" ...
+        else {
+            stringstream ss(inner_content);
+            string tag_name;
+            ss >> tag_name; // Safely extract the tag name first
+
+            // 1. Build the current tag path (e.g., "tag1.tag2")
+            string current_tag_path = "";
+            if (!tag_stack.empty()) {
+                current_tag_path = tag_stack.top() + ".";
+            }
+            current_tag_path += tag_name;
+            
+            // 2. Push the new tag path onto the stack for nesting
+            tag_stack.push(current_tag_path);
+
+            // 3. Parse attributes (the rest of the line)
+            // Attributes are after the tag name. We need to find the remaining string.
+            // Find the position after the tag name and any preceding spaces.
+            size_t tag_len = tag_name.length();
+            size_t start_attr_pos = inner_content.find(tag_name) + tag_len;
+
+            // Trim leading spaces before attributes begin
+            while (start_attr_pos < inner_content.length() && inner_content[start_attr_pos] == ' ') {
+                start_attr_pos++;
+            }
+            
+            // The rest of the string is the attribute list
+            string attr_list_string = inner_content.substr(start_attr_pos);
+            stringstream attr_ss(attr_list_string);
+
+            string attr_name, equals_sign, attr_value_quoted;
+            
+            // Loop through all attributes: name = "value"
+            while (attr_ss >> attr_name) {
+                // Check if we can read the '=' and the quoted value
+                if (attr_ss >> equals_sign >> attr_value_quoted) {
+                    
+                    // The value might have a trailing space before the closing quote, 
+                    // which can cause the stringstream to split it. We rely on the 
+                    // fact that the quotes were the only thing we need to strip.
+                    
+                    // Remove quotes from the value
+                    string attribute_value = attr_value_quoted.substr(1, attr_value_quoted.length() - 2);
+                    
+                    // Create the fully qualified key
+                    string attribute_key = current_tag_path + "~" + attr_name;
+                    
+                    // Store the attribute
+                    attribute_map[attribute_key] = attribute_value;
+                }
+            }
+        }
+    }
+
+    // --- Part 2: Query Processing ---
+    for (int q = 0; q < Q; ++q) {
+        string query;
+        getline(cin, query);
+
+        // Try to find the query string in the map
+        auto it = attribute_map.find(query);
+
+        if (it != attribute_map.end()) {
+            // Found: print the value
+            cout << it->second << "\n";
+        } else {
+            // Not Found: print "Not Found!"
+            cout << "Not Found!\n";
+        }
+    }
+
+    return 0;
+}
+
+
+
+
+
+#include <sstream>
+#include <vector>
+#include <iostream>
+#include <string>
+
+/**
+ * @brief Parses a string of comma-separated integers into a vector of integers.
+ * @param str The input string (e.g., "23,4,56").
+ * @return A std::vector<int> containing the parsed integers.
+ */
+std::vector<int> parseInts(std::string str) {
+    // 1. Create a stringstream object initialized with the input string
+    std::stringstream ss(str);
+    
+    // 2. Create the vector that will hold our integers
+    std::vector<int> result;
+    
+    // 3. Declare temporary variables for extraction
+    int num;  // To store the integer
+    char ch;  // To store and discard the comma
+    
+    // 4. Loop while the stream can successfully read an integer
+    // The expression (ss >> num) returns true if the extraction is successful.
+    while (ss >> num) {
+        // 5. If extraction is successful, add the number to the vector
+        result.push_back(num);
+        
+        // 6. Try to extract the comma. This moves the stream's cursor
+        // past the comma so it's ready to read the next integer.
+        // This will fail after the last number, but the loop
+        // condition (ss >> num) will catch that on the next iteration.
+        ss >> ch;
+    }
+    
+    // 7. Return the vector containing all extracted integers
+    return result;
+}
+
+int main() {
+    std::string str;
+    // Read the line of comma-separated integers
+    std::cin >> str; 
+    
+    // Call the function to get the vector
+    std::vector<int> integers = parseInts(str);
+    
+    // Print each integer on a new line, as shown in the sample output
+    for(int i = 0; i < integers.size(); i++) {
+        std::cout << integers[i] << "\n";
+    }
+    
+    return 0;
+}
+
+
+
+
+
+#include <iostream>
+#include <string>
+#include <algorithm> // Required for std::swap
+
+int main() {
+    // 1. Declare two string variables
+    std::string a, b;
+    
+    // 2. Read the two strings from input
+    std::cin >> a;
+    std::cin >> b;
+    
+    // 3. Task 1: Print the lengths of a and b
+    // Use the .size() method for strings
+    std::cout << a.size() << " " << b.size() << "\n";
+    
+    // 4. Task 2: Print the concatenated string
+    // Use the + operator for string concatenation
+    std::cout << a + b << "\n";
+    
+    // 5. Task 3: Swap the first characters and print
+    
+    // Use std::swap to exchange the characters at index 0
+    std::swap(a[0], b[0]);
+    
+    /* // An alternative way without <algorithm>:
+    char temp = a[0]; // Store a's first char
+    a[0] = b[0];      // Set a's first char to b's
+    b[0] = temp;      // Set b's first char to the original a's
+    */
+    
+    // Print the modified strings (a' and b')
+    std::cout << a << " " << b << "\n";
+    
+    return 0;
+}
+
+
+
+
+#include <iostream>
+#include <string> // To use std::string
+
+// 1. Define the Student struct
+struct Student {
+    int age;
+    std::string first_name;
+    std::string last_name;
+    int standard;
+};
+
+int main() {
+    // 2. Create an instance (object) of the Student struct
+    Student st;
+    
+    // 3. Read the input values into the struct's members
+    std::cin >> st.age;
+    std::cin >> st.first_name;
+    std::cin >> st.last_name;
+    std::cin >> st.standard;
+    
+    // 4. Print the members in the required format
+    // Output: age first_name last_name standard
+    std::cout << st.age << " " 
+              << st.first_name << " " 
+              << st.last_name << " " 
+              << st.standard << "\n";
+    
+    return 0;
+}
+
+
+
+
+
+#include <iostream>
+#include <string>
+#include <sstream> // Required for stringstream
+
+// --- Paste the Student class from above here ---
+class Student {
+private:
+    int age;
+    std::string first_name;
+    std::string last_name;
+    int standard;
+
+public:
+    void set_age(int a) { age = a; }
+    void set_first_name(std::string fn) { first_name = fn; }
+    void set_last_name(std::string ln) { last_name = ln; }
+    void set_standard(int s) { standard = s; }
+    
+    int get_age() const { return age; }
+    std::string get_first_name() const { return first_name; }
+    std::string get_last_name() const { return last_name; }
+    int get_standard() const { return standard; }
+    
+    std::string to_string() const {
+        std::stringstream ss;
+        ss << age << "," << first_name << "," << last_name << "," << standard;
+        return ss.str();
+    }
+};
+// --- End of the class ---
+
+
+// This is the main function provided by HackerRank (hidden)
+int main() {
+    // Read the 4 input lines
+    int age, standard;
+    std::string first_name, last_name;
+    std::cin >> age >> first_name >> last_name >> standard;
+    
+    // Create an object of the Student class
+    Student st;
+    
+    // Use the setter methods to set the values
+    st.set_age(age);
+    st.set_first_name(first_name);
+    st.set_last_name(last_name);
+    st.set_standard(standard);
+    
+    // Use the getter methods to print the first 3 lines of output
+    std::cout << st.get_age() << "\n";
+    std::cout << st.get_last_name() << ", " << st.get_first_name() << "\n";
+    std::cout << st.get_standard() << "\n";
+    
+    // Print a blank line
+    std::cout << "\n";
+    
+    // Use the to_string() method to print the final line
+    std::cout << st.to_string() << "\n";
+    
+    return 0;
+}
+
+
+
+
+
+#include <cmath>
+#include <cstdio>
+#include <vector>
+#include <iostream>
+#include <algorithm>
+#include <cassert>
+using namespace std;
+
+class Student {
+private:
+    // An instance variable to hold a student's 5 exam scores
+    int scores[5];
+
+public:
+    // A void input() function that reads 5 integers and saves them
+    void input() {
+        for (int i = 0; i < 5; i++) {
+            cin >> scores[i];
+        }
+    }
+
+    // An int calculateTotalScore() function that returns the sum
+    int calculateTotalScore() {
+        int total = 0;
+        for (int i = 0; i < 5; i++) {
+            total += scores[i];
+        }
+        return total;
+    }
+};
+
+int main() {
+    int n; // number of students
+    cin >> n;
+    Student *s = new Student[n]; // an array of n students
+    
+    for(int i = 0; i < n; i++){
+        s[i].input();
+    }
+
+    // calculate kristen's score
+    int kristen_score = s[0].calculateTotalScore();
+
+    // determine how many students scored higher than kristen
+    int count = 0; 
+    for(int i = 1; i < n; i++){
+        int total = s[i].calculateTotalScore();
+        if(total > kristen_score){
+            count++;
+        }
+    }
+
+    // print result
+    cout << count;
+    
+    return 0;
+}
+
+
+
+#include<bits/stdc++.h>
+
+using namespace std;
+//Implement the class Box  
+//l,b,h are integers representing the dimensions of the box
+
+// The class should have the following functions : 
+
+// Constructors: 
+// Box();
+// Box(int,int,int);
+// Box(Box);
+
+
+// int getLength(); // Return box's length
+// int getBreadth (); // Return box's breadth
+// int getHeight ();  //Return box's height
+// long long CalculateVolume(); // Return the volume of the box
+
+//Overload operator < as specified
+//bool operator<(Box& b)
+
+//Overload operator << as specified
+//ostream& operator<<(ostream& out, Box& B)#include <iostream>
+
+// The problem will likely have 'using namespace std;'
+// in the hidden code, but we include it here just in case.
+using namespace std;
+
+// --- Your Code Starts Here ---
+
+class Box {
+private:
+    int l, b, h; // length, breadth, height
+
+public:
+    // 1. Default constructor
+    Box() : l(0), b(0), h(0) {}
+
+    // 2. Parameterized constructor
+    Box(int length, int breadth, int height) : l(length), b(breadth), h(height) {}
+
+    // 3. Copy constructor
+    Box(const Box& B) : l(B.l), b(B.b), h(B.h) {}
+
+    // 4. Getter functions
+    // We add 'const' because these functions do not change the object's state
+    int getLength() const { return l; }
+    int getBreadth() const { return b; }
+    int getHeight() const { return h; }
+
+    // 5. Calculate Volume
+    long long CalculateVolume() const {
+        // We must cast one of the integers to 'long long' *before*
+        // multiplying to prevent integer overflow, as l*b*h could exceed
+        // the limit of a standard int.
+        return (long long)l * b * h;
+    }
+
+    // 6. Overload the < operator
+    // This is a member function, also marked 'const'
+    bool operator<(const Box& B) const {
+        // Condition 1: A.l < B.l
+        if (l < B.l) {
+            return true;
+        }
+        // Condition 2: A.b < B.b and A.l == B.l
+        if (l == B.l && b < B.b) {
+            return true;
+        }
+        // Condition 3: A.h < B.h and A.b == B.b and A.l == B.l
+        if (l == B.l && b == B.b && h < B.h) {
+            return true;
+        }
+        
+        // If none of the conditions are met, it's not smaller
+        return false;
+    }
+
+    // 7. Overload the << operator
+    // This must be a 'friend' function to access the private members (l, b, h)
+    // It is declared inside the class but defined outside.
+    friend ostream& operator<<(ostream& out, const Box& B);
+};
+
+// --- Definition of the friend function ---
+// It's not a member of the Box class, so it's defined globally.
+ostream& operator<<(ostream& out, const Box& B) {
+    out << B.l << " " << B.b << " " << B.h;
+    return out; // Return the ostream to allow chaining (e.g., cout << b1 << b2)
+}
+
+// --- Your Code Ends Here ---
+
+
+void check2()
+{
+	int n;
+	cin>>n;
+	Box temp;
+	for(int i=0;i<n;i++)
+	{
+		int type;
+		cin>>type;
+		if(type ==1)
+		{
+			cout<<temp<<endl;
+		}
+		if(type == 2)
+		{
+			int l,b,h;
+			cin>>l>>b>>h;
+			Box NewBox(l,b,h);
+			temp=NewBox;
+			cout<<temp<<endl;
+		}
+		if(type==3)
+		{
+			int l,b,h;
+			cin>>l>>b>>h;
+			Box NewBox(l,b,h);
+			if(NewBox<temp)
+			{
+				cout<<"Lesser\n";
+			}
+			else
+			{
+				cout<<"Greater\n";
+			}
+		}
+		if(type==4)
+		{
+			cout<<temp.CalculateVolume()<<endl;
+		}
+		if(type==5)
+		{
+			Box NewBox(temp);
+			cout<<NewBox<<endl;
+		}
+
+	}
+}
+
+int main()
+{
+	check2();
+}
+
+
+
+
+
+#include <iostream>
+#include <string>
+#include <sstream>
+#include <exception>
+using namespace std;
+
+/* Define the exception here */#include <exception>
+#include <string> // For std::string and std::to_string
+
+/* Define the exception here */
+class BadLengthException : public std::exception {
+private:
+    // This will store just the length as a string (e.g., "2")
+    std::string message;
+
+public:
+    // Constructor takes the invalid length
+    BadLengthException(int length) {
+        // C++11 has std::to_string to convert an int to a string
+        message = std::to_string(length);
+    }
+
+    // Override the what() method
+    // This will now return just the number string
+    virtual const char* what() const noexcept override {
+        return message.c_str();
+    }
+
+    // Virtual destructor
+    virtual ~BadLengthException() noexcept {}
+};
+
+
+bool checkUsername(string username) {
+	bool isValid = true;
+	int n = username.length();
+	if(n < 5) {
+		throw BadLengthException(n);
+	}
+	for(int i = 0; i < n-1; i++) {
+		if(username[i] == 'w' && username[i+1] == 'w') {
+			isValid = false;
+		}
+	}
+	return isValid;
+}
+
+int main() {
+	int T; cin >> T;
+	while(T--) {
+		string username;
+		cin >> username;
+		try {
+			bool isValid = checkUsername(username);
+			if(isValid) {
+				cout << "Valid" << '\n';
+			} else {
+				cout << "Invalid" << '\n';
+			}
+		} catch (BadLengthException e) {
+			cout << "Too short: " << e.what() << '\n';
+		}
+	}
+	return 0;
+}
